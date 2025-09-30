@@ -13,30 +13,11 @@ export function Hero() {
       {/* Animated gradient background */}
       <div className="absolute inset-0 gradient-pink-black animate-gradient" />
 
-      {/* Shimmer particles */}
-      <div className="absolute inset-0">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-white rounded-full shimmer"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-            }}
-          />
-        ))}
-      </div>
+      {/* Subtle sparkle texture */}
+      <div className="absolute inset-0 sparkle-overlay" />
 
       {/* Hero image overlay */}
-      <div
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: "url(/placeholder.svg?height=1080&width=1920&query=luxury+acrylic+nails+manicure+glamorous)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
+      <div className="absolute inset-0 hero-overlay" />
 
       {/* Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
