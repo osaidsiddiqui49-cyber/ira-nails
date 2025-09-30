@@ -3,22 +3,43 @@
 import { useState } from "react"
 
 const galleryImages = [
-  { id: 1, query: "pink+acrylic+nails+glitter+design" },
-  { id: 2, query: "black+matte+acrylic+nails+elegant" },
-  { id: 3, query: "pink+and+black+nail+art+design" },
-  { id: 4, query: "luxury+acrylic+nails+with+gems" },
-  { id: 5, query: "french+tip+acrylic+nails+modern" },
-  { id: 6, query: "ombre+pink+acrylic+nails" },
-  { id: 7, query: "stiletto+acrylic+nails+glamorous" },
-  { id: 8, query: "coffin+shape+acrylic+nails" },
-  { id: 9, query: "chrome+pink+acrylic+nails" },
+  {
+    id: 1,
+    src: "https://images.pexels.com/photos/24653480/pexels-photo-24653480.jpeg",
+    alt: "Beautician mixing nail polish in a modern nail studio",
+  },
+  {
+    id: 2,
+    src: "https://images.pexels.com/photos/10828767/pexels-photo-10828767.jpeg",
+    alt: "Hand with chic manicure and gold rings on denim",
+  },
+  {
+    id: 3,
+    src: "https://images.pexels.com/photos/10420563/pexels-photo-10420563.jpeg",
+    alt: "Long blue acrylic manicure with silver rings",
+  },
+  {
+    id: 4,
+    src: "https://images.pexels.com/photos/10792977/pexels-photo-10792977.jpeg",
+    alt: "Elegant hand with diamond flower ring and fresh manicure",
+  },
+  {
+    id: 5,
+    src: "https://images.pexels.com/photos/6045539/pexels-photo-6045539.jpeg",
+    alt: "Applying acrylic nails at the salon",
+  },
+  {
+    id: 6,
+    src: "https://images.pexels.com/photos/24653480/pexels-photo-24653480.jpeg",
+    alt: "Mixing polish for a manicure service",
+  },
 ]
 
 export function Gallery() {
   const [hoveredId, setHoveredId] = useState<number | null>(null)
 
   return (
-    <section className="py-24 px-6 bg-muted/30">
+    <section id="gallery" className="py-24 px-6 bg-muted/30">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="font-serif text-4xl md:text-6xl font-bold text-foreground mb-4 text-balance">Our Work</h2>
@@ -36,8 +57,8 @@ export function Gallery() {
               onMouseLeave={() => setHoveredId(null)}
             >
               <img
-                src={`/.jpg?height=600&width=600&query=${image.query}`}
-                alt={`Nail design ${image.id}`}
+                src={image.src}
+                alt={image.alt}
                 className={`w-full h-full object-cover transition-transform duration-500 ${
                   hoveredId === image.id ? "scale-110" : "scale-100"
                 }`}
