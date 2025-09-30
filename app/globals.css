@@ -156,6 +156,29 @@
     }
   }
 
+  /* Subtle starry sparkle layer */
+  .sparkle-overlay {
+    background-image:
+      radial-gradient(rgba(255,255,255,0.18) 1px, transparent 2px),
+      radial-gradient(rgba(255,255,255,0.12) 1px, transparent 2px);
+    background-size: 24px 24px, 32px 32px;
+    background-position: 0 0, 12px 12px;
+    opacity: 0.25;
+    animation: sparkle-move 20s linear infinite;
+  }
+  @keyframes sparkle-move {
+    0% { background-position: 0 0, 12px 12px; }
+    100% { background-position: -120px -120px, -108px -108px; }
+  }
+
+  /* Hero photography overlay */
+  .hero-overlay {
+    background-image: url('https://images.pexels.com/photos/6045539/pexels-photo-6045539.jpeg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.30;
+  }
+
   .gradient-pink-black {
     background: linear-gradient(135deg, #ec4899 0%, #be185d 50%, #1a1a1a 100%);
   }
